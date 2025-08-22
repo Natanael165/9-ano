@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funções e Sequências - 3º Bimestre</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #283c86 0%, #45a247 100%);
+            color: #2c3e50;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+        
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        h1 {
+            color: #283c86;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #283c86 0%, #45a247 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(to right, #283c86, #45a247);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(to right, #45a247, #283c86);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .topic {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .topic.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        h2 {
+            color: #283c86;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            border-bottom: 3px solid #45a247;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: #45a247;
+            margin: 25px 0 15px;
+            font-size: 1.5rem;
+        }
+        
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .example-box {
+            background: linear-gradient(135deg, #a8ff78 0%, #78ffd6 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            color: #2c3e50;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .visualization {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+            gap: 20px;
+        }
+        
+        .graph-container {
+            width: 300px;
+            height: 250px;
+            position: relative;
+            border: 2px solid #283c86;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #f8f9fa;
+        }
+        
+        .graph-axis {
+            position: absolute;
+            background-color: #2c3e50;
+        }
+        
+        .graph-line {
+            position: absolute;
+            background-color: #283c86;
+            transform-origin: left center;
+        }
+        
+        .graph-point {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #45a247;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .interactive-box {
+            background: linear-gradient(135deg, #c2e9fb 0%, #a1c4fd 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        button {
+            background: linear-gradient(to right, #283c86, #45a247);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            margin: 10px;
+        }
+        
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        input, select {
+            padding: 10px;
+            border: 2px solid #283c86;
+            border-radius: 5px;
+            margin: 0 10px;
+            width: 100px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .result {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            color: #283c86;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #a8ff78 0%, #78ffd6 100%);
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .formula-box {
+            background-color: #f0f8ff;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #283c86;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .sequence-box {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .sequence-item {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #283c86 0%, #45a247 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .sequence-item:hover {
+            transform: scale(1.1);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: white;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .visualization {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .graph-container {
+                width: 250px;
+                height: 200px;
+            }
+        }
+
+        /* Estilos para gráficos e elementos matemáticos */
+        .function-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        .function-table th, .function-table td {
+            border: 1px solid #283c86;
+            padding: 8px;
+            text-align: center;
+        }
+        
+        .function-table th {
+            background-color: #283c86;
+            color: white;
+        }
+        
+        .function-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .coordinate-system {
+            position: relative;
+            width: 300px;
+            height: 250px;
+            border-left: 2px solid #2c3e50;
+            border-bottom: 2px solid #2c3e50;
+            margin: 0 auto;
+        }
+        
+        .coord-point {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: #45a247;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .coord-line {
+            position: absolute;
+            height: 2px;
+            background-color: #283c86;
+            transform-origin: left center;
+        }
+        
+        .vertex-point {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: #ff6b6b;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Funções e Sequências - 3º Bimestre</h1>
+        <p>Explore os conceitos de funções do 1º e 2º grau, interpretação de gráficos e progressões aritméticas</p>
+        <nav>
+            <button class="nav-btn" onclick="showTopic('funcao1')">Função do 1º Grau</button>
+            <button class="nav-btn" onclick="showTopic('funcao2')">Função do 2º Grau</button>
+            <button class="nav-btn" onclick="showTopic('graficos')">Interpretação de Gráficos</button>
+            <button class="nav-btn" onclick="showTopic('pa')">Progressões Aritméticas</button>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <!-- Função do 1º Grau -->
+        <div id="funcao1" class="topic">
+            <h2>Função do 1º Grau (Revisão, Gráficos e Aplicações)</h2>
+            
+            <h3>O que é?</h3>
+            <p>Uma função do primeiro grau é uma relação entre variáveis que pode ser escrita na forma f(x) = ax + b, onde a e b são constantes reais e a ≠ 0. Seu gráfico é sempre uma reta.</p>
+            
+            <div class="formula-box">
+                <p>f(x) = ax + b</p>
+                <p>Onde:</p>
+                <p>a = coeficiente angular (inclinação da reta)</p>
+                <p>b = coeficiente linear (ponto onde a reta corta o eixo y)</p>
+            </div>
+            
+            <div class="visualization">
+                <div class="coordinate-system" id="linearGraph">
+                    <!-- O gráfico será desenhado via JavaScript -->
+                </div>
+            </div>
+            
+            <h3>Para que serve?</h3>
+            <p>As funções do primeiro grau modelam relações de proporcionalidade direta e são usadas em diversas áreas como economia, física e engenharia para representar situações com taxa de variação constante.</p>
+            
+            <h3>Exemplo do cotidiano:</h3>
+            <div class="example-box">
+                <p>O valor a pagar em uma corrida de táxi: taxa fixa (bandeirada) mais um valor por quilômetro rodado.</p>
+                <p>O custo de produção de um produto: custo fixo mais custo variável por unidade.</p>
+            </div>
+            
+            <div class="interactive-box">
+                <h3>Calcule o valor da função:</h3>
+                <p>Para f(x) = 2x + 3, qual é o valor de f(5)?</p>
+                <button onclick="alert('f(5) = 2×5 + 3 = 10 + 3 = 13')">Ver resposta</button>
+                
+                <div style="margin-top: 20px;">
+                    <p>Calcule você mesmo: f(x) = <input type="number" id="coefA" value="2"> x + <input type="number" id="coefB" value="3"></p>
+                    <p>Para x = <input type="number" id="xValue" value="5"></p>
+                    <button onclick="calculateLinearFunction()">Calcular f(x)</button>
+                    <div id="linearResult" class="result"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Função do 2º Grau -->
+        <div id="funcao2" class="topic">
+            <h2>Função do 2º Grau: Definição, Gráfico (Parábola), Vértice e Raízes</h2>
+            
+            <h3>O que é?</h3>
+            <p>Uma função do segundo grau é uma relação que pode ser escrita na forma f(x) = ax² + bx + c, onde a, b e c são constantes reais e a ≠ 0. Seu gráfico é uma parábola.</p>
+            
+            <div class="formula-box">
+                <p>f(x) = ax² + bx + c</p>
+                <p>Fórmula do vértice: x<sub>v</sub> = -b/2a, y<sub>v</sub> = -Δ/4a</p>
+                <p>Fórmula de Bhaskara: x = [-b ± √(b² - 4ac)]/2a</p>
+            </div>
+            
+            <div class="visualization">
+                <div class="coordinate-system" id="quadraticGraph">
+                    <!-- O gráfico será desenhado via JavaScript -->
+                </div>
+            </div>
+            
+            <h3>Para que serve?</h3>
+            <p>As funções quadráticas modelam situações que envolvem aceleração, áreas, maximização e minimização. São aplicadas em física, economia, engenharia e arquitetura.</p>
+            
+            <h3>Exemplo do cotidiano:</h3>
+            <div class="example-box">
+                <p>O movimento de um projétil: a trajetória de uma bola lançada é uma parábola.</p>
+                <p>O lucro de uma empresa em função do preço de venda: muitas vezes segue uma função quadrática.</p>
+            </div>
+            
+            <div class="interactive-box">
+                <h3>Encontre as raízes:</h3>
+                <p>Para f(x) = x² - 5x + 6, quais são as raízes?</p>
+                <button onclick="alert('As raízes são x = 2 e x = 3, pois (x-2)(x-3) = x² - 5x + 6')">Ver resposta</button>
+                
+                <div style="margin-top: 20px;">
+                    <p>Calcule o vértice para: f(x) = <input type="number" id="coefA2" value="1"> x² + <input type="number" id="coefB2" value="-5"> x + <input type="number" id="coefC2" value="6"></p>
+                    <button onclick="calculateVertex()">Calcular Vértice</button>
+                    <div id="vertexResult" class="result"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Interpretação de gráficos -->
+        <div id="graficos" class="topic">
+            <h2>Interpretação de Gráficos em Problemas Reais</h2>
+            
+            <h3>O que é?</h3>
+            <p>Interpretar gráficos significa extrair informações relevantes a partir da visualização de dados. Envolve identificar tendências, pontos importantes (máximos, mínimos, intersecções) e relacionar com o contexto do problema.</p>
+            
+            <div class="visualization">
+                <div class="graph-container" id="realGraph">
+                    <!-- O gráfico será desenhado via JavaScript -->
+                </div>
+            </div>
+            
+            <h3>Para que serve?</h3>
+            <p>A interpretação de gráficos é essencial para analisar dados em diversas áreas como economia, medicina, meteorologia e engenharia. Permite tomar decisões com base na visualização de tendências e padrões.</p>
+            
+            <h3>Exemplo do cotidiano:</h3>
+            <div class="example-box">
+                <p>Gráficos de temperatura ao longo do dia: ajudam a planejar atividades e escolher roupas adequadas.</p>
+                <p>Gráficos de evolução de preços: auxiliam investidores a tomar decisões sobre compra e venda de ações.</p>
+            </div>
+            
+            <div class="interactive-box">
+                <h3>Analise o gráfico:</h3>
+                <p>Observando o gráfico ao lado, em qual intervalo a função é crescente?</p>
+                <button onclick="alert('A função é crescente no intervalo de x = 2 a x = 5.')">Ver resposta</button>
+            </div>
+        </div>
+        
+        <!-- Progressões Aritméticas -->
+        <div id="pa" class="topic">
+            <h2>Sequências Numéricas: Progressões Aritméticas (PA)</h2>
+            
+            <h3>O que é?</h3>
+            <p>Uma Progressão Aritmética (PA) é uma sequência numérica em que cada termo, a partir do segundo, é igual à soma do termo anterior com uma constante chamada razão (r).</p>
+            
+            <div class="formula-box">
+                <p>Termo geral: a<sub>n</sub> = a<sub>1</sub> + (n - 1) × r</p>
+                <p>Soma dos n primeiros termos: S<sub>n</sub> = (a<sub>1</sub> + a<sub>n</sub>) × n / 2</p>
+            </div>
+            
+            <div class="visualization">
+                <div class="sequence-box" id="paSequence">
+                    <div class="sequence-item">2</div>
+                    <div class="sequence-item">5</div>
+                    <div class="sequence-item">8</div>
+                    <div class="sequence-item">11</div>
+                    <div class="sequence-item">14</div>
+                    <div class="sequence-item">...</div>
+                </div>
+            </div>
+            
+            <h3>Para que serve?</h3>
+            <p>As progressões aritméticas são usadas para modelar situações que envolvem crescimento constante, como previsão de valores, cálculo de juros simples, planejamento de metas e análise de dados sequenciais.</p>
+            
+            <h3>Exemplo do cotidiano:</h3>
+            <div class="example-box">
+                <p>O valor mensal de uma poupança com depósito fixo: se você deposita R$ 100 todo mês, o saldo forma uma PA.</p>
+                <p>A numeração das casas de uma rua: normalmente seguem uma progressão aritmética.</p>
+            </div>
+            
+            <div class="interactive-box">
+                <h3>Calcule o termo da PA:</h3>
+                <p>Numa PA onde a₁ = 3 e r = 4, qual é o 10º termo?</p>
+                <button onclick="alert('O 10º termo é a₁₀ = 3 + (10-1)×4 = 3 + 36 = 39')">Ver resposta</button>
+                
+                <div style="margin-top: 20px;">
+                    <p>Calcule você mesmo: a₁ = <input type="number" id="firstTerm" value="3">, r = <input type="number" id="reason" value="4"></p>
+                    <p>Termo desejado: n = <input type="number" id="termIndex" value="10"></p>
+                    <button onclick="calculatePATerm()">Calcular termo</button>
+                    <div id="paResult" class="result"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Página educativa sobre Funções e Sequências - 3º Bimestre</p>
+        <p>© 2023 - Matemática Visual</p>
+    </footer>
+
+    <script>
+        // Função para mostrar o tópico selecionado e ocultar os outros
+        function showTopic(topicId) {
+            // Oculta todos os tópicos
+            const topics = document.querySelectorAll('.topic');
+            topics.forEach(topic => {
+                topic.classList.remove('visible');
+            });
+            
+            // Mostra o tópico selecionado
+            const selectedTopic = document.getElementById(topicId);
+            selectedTopic.classList.add('visible');
+            
+            // Scroll suave até o tópico
+            selectedTopic.scrollIntoView({ behavior: 'smooth' });
+            
+            // Desenha os gráficos quando o tópico for selecionado
+            if (topicId === 'funcao1') {
+                drawLinearGraph();
+            } else if (topicId === 'funcao2') {
+                drawQuadraticGraph();
+            } else if (topicId === 'graficos') {
+                drawRealGraph();
+            }
+        }
+        
+        // Desenhar gráfico da função linear
+        function drawLinearGraph() {
+            const container = document.getElementById('linearGraph');
+            container.innerHTML = '';
+            
+            // Eixos
+            const xAxis = document.createElement('div');
+            xAxis.className = 'graph-axis';
+            xAxis.style.width = '100%';
+            xAxis.style.height = '2px';
+            xAxis.style.bottom = '50%';
+            xAxis.style.left = '0';
+            container.appendChild(xAxis);
+            
+            const yAxis = document.createElement('div');
+            yAxis.className = 'graph-axis';
+            yAxis.style.width = '2px';
+            yAxis.style.height = '100%';
+            yAxis.style.bottom = '0';
+            yAxis.style.left = '50%';
+            container.appendChild(yAxis);
+            
+            // Reta f(x) = 2x + 1
+            for (let x = -5; x <= 5; x++) {
+                const y = 2*x + 1;
+                if (y >= -5 && y <= 5) {
+                    const point = document.createElement('div');
+                    point.className = 'coord-point';
+                    point.style.left = `${50 + x*20}%`;
+                    point.style.top = `${50 - y*10}%`;
+                    container.appendChild(point);
+                }
+            }
+            
+            // Linha da função
+            const line = document.createElement('div');
+            line.className = 'coord-line';
+            line.style.width = '70%';
+            line.style.left = '15%';
+            line.style.top = '50%';
+            line.style.transform = 'rotate(-63.4deg)'; // aprox. arctan(2)
+            container.appendChild(line);
+        }
+        
+        // Desenhar gráfico da função quadrática
+        function drawQuadraticGraph() {
+            const container = document.getElementById('quadraticGraph');
+            container.innerHTML = '';
+            
+            // Eixos
+            const xAxis = document.createElement('div');
+            xAxis.className = 'graph-axis';
+            xAxis.style.width = '100%';
+            xAxis.style.height = '2px';
+            xAxis.style.bottom = '50%';
+            xAxis.style.left = '0';
+            container.appendChild(xAxis);
+            
+            const yAxis = document.createElement('div');
+            yAxis.className = 'graph-axis';
+            yAxis.style.width = '2px';
+            yAxis.style.height = '100%';
+            yAxis.style.bottom = '0';
+            yAxis.style.left = '50%';
+            container.appendChild(yAxis);
+            
+            // Parábola f(x) = x² - 4
+            for (let x = -5; x <= 5; x += 0.5) {
+                const y = x*x - 4;
+                if (y >= -5 && y <= 5) {
+                    const point = document.createElement('div');
+                    point.className = 'coord-point';
+                    point.style.left = `${50 + x*10}%`;
+                    point.style.top = `${50 - y*10}%`;
+                    container.appendChild(point);
+                }
+            }
+            
+            // Vértice
+            const vertex = document.createElement('div');
+            vertex.className = 'vertex-point';
+            vertex.style.left = '50%';
+            vertex.style.top = `${50 - (-4)*10}%`;
+            container.appendChild(vertex);
+        }
+        
+        // Desenhar gráfico de situação real
+        function drawRealGraph() {
+            const container = document.getElementById('realGraph');
+            container.innerHTML = '';
+            
+            // Eixos
+            const xAxis = document.createElement('div');
+            xAxis.className = 'graph-axis';
+            xAxis.style.width = '90%';
+            xAxis.style.height = '2px';
+            xAxis.style.bottom = '20%';
+            xAxis.style.left = '5%';
+            container.appendChild(xAxis);
+            
+            const yAxis = document.createElement('div');
+            yAxis.className = 'graph-axis';
+            yAxis.style.width = '2px';
+            yAxis.style.height = '70%';
+            yAxis.style.bottom = '20%';
+            yAxis.style.left = '5%';
+            container.appendChild(yAxis);
+            
+            // Pontos do gráfico
+            const points = [
+                {x: 1, y: 2},
+                {x: 2, y: 3},
+                {x: 3, y: 5},
+                {x: 4, y: 4},
+                {x: 5, y: 6},
+                {x: 6, y: 5},
+                {x: 7, y: 7}
+            ];
+            
+            // Linha do gráfico
+            for (let i = 0; i < points.length - 1; i++) {
+                const x1 = 5 + (points[i].x - 1) * (90/6);
+                const y1 = 20 + (8 - points[i].y) * (70/8);
+                const x2 = 5 + (points[i+1].x - 1) * (90/6);
+                const y2 = 20 + (8 - points[i+1].y) * (70/8);
+                
+                const line = document.createElement('div');
+                line.className = 'graph-line';
+                line.style.width = `${Math.sqrt(Math.pow(x2-x1, 2) + Math.pow(y2-y1, 2))}%`;
+                line.style.left = `${x1}%`;
+                line.style.bottom = `${y1}%`;
+                line.style.transform = `rotate(${Math.atan2(y2-y1, x2-x1)}rad)`;
+                container.appendChild(line);
+            }
+            
+            // Pontos do gráfico
+            points.forEach(point => {
+                const dot = document.createElement('div');
+                dot.className = 'graph-point';
+                dot.style.left = `${5 + (point.x - 1) * (90/6)}%`;
+                dot.style.bottom = `${20 + (8 - point.y) * (70/8)}%`;
+                container.appendChild(dot);
+            });
+        }
+        
+        // Calcular função linear
+        function calculateLinearFunction() {
+            const a = parseFloat(document.getElementById('coefA').value);
+            const b = parseFloat(document.getElementById('coefB').value);
+            const x = parseFloat(document.getElementById('xValue').value);
+            
+            if (isNaN(a) || isNaN(b) || isNaN(x)) {
+                alert('Por favor, insira valores válidos!');
+                return;
+            }
+            
+            const result = a*x + b;
+            document.getElementById('linearResult').innerHTML = `f(${x}) = ${result}`;
+        }
+        
+        // Calcular vértice da função quadrática
+        function calculateVertex() {
+            const a = parseFloat(document.getElementById('coefA2').value);
+            const b = parseFloat(document.getElementById('coefB2').value);
+            const c = parseFloat(document.getElementById('coefC2').value);
+            
+            if (isNaN(a) || isNaN(b) || isNaN(c) || a === 0) {
+                alert('Por favor, insira valores válidos! (a ≠ 0)');
+                return;
+            }
+            
+            const xv = -b/(2*a);
+            const delta = b*b - 4*a*c;
+            const yv = -delta/(4*a);
+            
+            document.getElementById('vertexResult').innerHTML = `Vértice: (${xv.toFixed(2)}, ${yv.toFixed(2)})`;
+        }
+        
+        // Calcular termo da PA
+        function calculatePATerm() {
+            const a1 = parseFloat(document.getElementById('firstTerm').value);
+            const r = parseFloat(document.getElementById('reason').value);
+            const n = parseFloat(document.getElementById('termIndex').value);
+            
+            if (isNaN(a1) || isNaN(r) || isNaN(n) || n < 1) {
+                alert('Por favor, insira valores válidos! (n ≥ 1)');
+                return;
+            }
+            
+            const an = a1 + (n - 1) * r;
+            document.getElementById('paResult').innerHTML = `a${n} = ${an}`;
+        }
+        
+        // Inicializa a página mostrando o primeiro tópico
+        window.onload = function() {
+            showTopic('funcao1');
+            
+            // Adiciona observador de interseção para animar os tópicos quando aparecem na tela
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            // Observa todos os tópicos
+            document.querySelectorAll('.topic').forEach(topic => {
+                observer.observe(topic);
+            });
+        };
+    </script>
+</body>
+</html>
